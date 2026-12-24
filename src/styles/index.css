@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap");
+@import "tailwindcss";
+
+@theme {
+    --font-manrope: "Manrope", sans-serif;
+    --font-inter: "Inter", sans-serif;
+
+    --color-inkBlack: #171717;
+    --color-warmIvory: #f8f7f4;
+    --color-softTone: #eae7e2;
+    --color-mutedTaupe: #6f6b65;
+    --color-oliveEarth: #626b54;
+    --color-error: #a63d40;
+    --color-success: #3e694e;
+    --color-border: #dedbd6;
+}
+
+.link span {
+
+    --color-inkBlack: #171717;
+    --color-warmIvory: #f8f7f4;
+    --color-softTone: #eae7e2;
+    --color-mutedTaupe: #6f6b65;
+    --color-oliveEarth: #626b54;
+    --color-error: #a63d40;
+    --color-success: #3e694e;
+    --color-border: #dedbd6;
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background-color: var(--color-inkBlack);
+        left: 0;
+        bottom: 0;
+        transform: scale(0);
+        transition: transform 0.3s ease-in-out;
+        transform-origin: left;
+    }
+}
+
+.link:hover {
+    span::after {
+        transform: scale(1);
+    }
+}
+
+.header__dropdown,
+.header__sub-dropdown,
+.mega_menu {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 250ms ease,
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 250ms;
+}
+
+.header__sub-dropdown::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 0;
+    width: 15px;
+    height: 100%;
+}
+
+.header__dropdown.is-open,
+.header__sub-dropdown.is-open,
+.mega_menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.mega_menu__promotion-image {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: color-mix(in srgb, var(--color-inkBlack) 10%, transparent);
+    }
+}
+
+
+.button-hover {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        background-color: #ffffff40;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 300ms ease;
+    }
+
+
+    &:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+.fixed-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    visibility: visible;
+    opacity: 1;
+    transition:
+        opacity 0.3s ease-in-out,
+        visibility 0s;
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.o-visible {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 0.3s ease-in-out,
+        visibility 0s;
+}
