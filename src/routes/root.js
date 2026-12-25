@@ -6,3 +6,4 @@ export async function rootLoader() {
 
     return { menu: data.menu };
 }
+
