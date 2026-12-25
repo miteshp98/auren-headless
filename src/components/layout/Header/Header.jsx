@@ -3,9 +3,12 @@ import Navigation from "./Navigation";
 import { CiSearch, CiShoppingCart, CiUser } from "react-icons/ci";
 import HeaderIconButton from "./HeaderIconButton";
 import { useState } from "react";
+import { useContext } from "react";
+import { CartContext } from "../../../context/CartContext";
 
 function Header({ menu }) {
     const [activeMenu, setActiveMenu] = useState(null);
+    const { setIsCartOpen } = useContext(CartContext);
 
     function handleDropdownHover(id) {
         setActiveMenu(id);
@@ -42,7 +45,7 @@ function Header({ menu }) {
                         <HeaderIconButton aria-label="Account">
                             <CiUser className="w-[26px] h-auto" />
                         </HeaderIconButton>
-                        <HeaderIconButton aria-label="Cart">
+                        <HeaderIconButton aria-label="Cart" onClick={() => setIsCartOpen(prev => !prev)}>
                             <CiShoppingCart className="w-[26px] h-auto" />
                             <span className="header__cart-count absolute bg-inkBlack text-white text-center w-[16px] h-[16px] text-xs block rounded-full top-[5px] right-[3px]">
                                 0
