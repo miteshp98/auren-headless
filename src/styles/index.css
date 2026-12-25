@@ -15,16 +15,12 @@
     --color-border: #dedbd6;
 }
 
-.link span {
 
-    --color-inkBlack: #171717;
-    --color-warmIvory: #f8f7f4;
-    --color-softTone: #eae7e2;
-    --color-mutedTaupe: #6f6b65;
-    --color-oliveEarth: #626b54;
-    --color-error: #a63d40;
-    --color-success: #3e694e;
-    --color-border: #dedbd6;
+body {
+    font-family: var(--font-inter);
+}
+
+.link span {
     position: relative;
 
     &::after {
@@ -134,4 +130,77 @@
     transition:
         opacity 0.3s ease-in-out,
         visibility 0s;
+}
+
+
+/* Cart Drawer Styles */
+.cart-drawer {
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        transform 350ms cubic-bezier(0.4, 0, 1, 1),
+        visibility 0s linear 350ms;
+}
+
+.cart-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cart-drawer,
+    .cart-backdrop {
+        transition: none !important;
+    }
+}
+
+.cart-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    transition:
+        opacity 350ms ease,
+        visibility 0s linear 350ms;
+}
+
+.cart-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 350ms ease,
+        visibility 0s;
+}
+
+.cart-drawer__recommendation-link {
+    transition: background 300ms ease;
+
+
+    &:hover {
+        background: var(--color-softTone);
+
+        svg {
+            transform: scale(1.2);
+        }
+    }
+
+
+    svg {
+        transform: scale(1);
+        transition: transform 150ms ease;
+    }
 }
